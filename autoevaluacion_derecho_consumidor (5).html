@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1B3A6B">
+<title>Autoevaluación — Derecho del Consumidor</title>
+<style>
+:root{--az:#1B3A6B;--do:#C4870A;--ok:#1B5E20;--ok2:#E8F5E9;--er:#B30000;--er2:#FFEBEE;--gc:#EAF3FB;--lb:#D6E4F7;--gy:#444;--bd:#D0DFF0;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{font-family:Georgia,'Times New Roman',serif;background:#F0F5FC;color:var(--gy);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;}
+.hdr{background:linear-gradient(135deg,#12274E 0%,var(--az) 60%,#2A5298 100%);color:#fff;padding:28px 20px 32px;position:relative;}
+.hdr::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:18px;background:#F0F5FC;clip-path:ellipse(55% 100% at 50% 100%);}
+.hdr-tag{font-family:'Trebuchet MS',Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--do);margin-bottom:8px;}
+.hdr h1{font-size:clamp(18px,5vw,26px);font-weight:700;line-height:1.25;margin-bottom:6px;}
+.hdr-sub{font-family:'Trebuchet MS',Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.65);font-style:italic;}
+.prog-wrap{background:#fff;padding:12px 20px 10px;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.06);}
+.prog-lbl{font-family:'Trebuchet MS',Arial,sans-serif;font-size:12px;color:var(--az);font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between;}
+.prog-bar{height:6px;background:var(--lb);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--az),var(--do));border-radius:3px;width:0%;transition:width .4s ease;}
+.intro{margin:20px 16px 8px;background:#fff;border-radius:10px;border-left:5px solid var(--az);padding:16px 18px;font-family:'Trebuchet MS',Arial,sans-serif;font-size:14px;line-height:1.6;color:#333;box-shadow:0 2px 6px rgba(0,0,0,.05);}
+.intro strong{color:var(--az);}
+.qwrap{padding:10px 16px 0;}
+.qcard{background:#fff;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.07);margin-bottom:18px;overflow:hidden;border:1px solid var(--bd);}
+.qhead{background:var(--az);padding:12px 16px;display:flex;align-items:center;gap:12px;}
+.qbadge{background:var(--do);color:#fff;font-family:'Trebuchet MS',Arial,sans-serif;font-size:13px;font-weight:700;min-width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.qenc{font-family:'Trebuchet MS',Arial,sans-serif;font-size:11px;color:rgba(255,255,255,.6);font-style:italic;margin-top:2px;}
+.qtit{font-size:13px;color:rgba(255,255,255,.9);font-weight:600;line-height:1.35;}
+.qbody{padding:16px 16px 14px;}
+.qtxt{font-size:15px;font-weight:600;color:#1a1a1a;margin-bottom:16px;line-height:1.5;}
+.opts{display:flex;flex-direction:column;gap:10px;}
+/* Cada opción: label envuelve input hidden + div visible */
+.opt{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:8px;border:2px solid var(--bd);cursor:pointer;font-family:'Trebuchet MS',Arial,sans-serif;font-size:14px;line-height:1.45;color:#333;min-height:52px;-webkit-user-select:none;user-select:none;background:#fff;transition:background .15s,border-color .15s;position:relative;}
+.opt input[type=radio]{position:absolute;opacity:0;width:0;height:0;}
+.opt-circle{width:22px;height:22px;border-radius:50%;border:2px solid var(--bd);flex-shrink:0;margin-top:1px;background:#fff;transition:all .15s;display:flex;align-items:center;justify-content:center;}
+.opt.sel .opt-circle{background:var(--az);border-color:var(--az);}
+.opt.sel .opt-circle::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff;display:block;}
+.opt.sel{background:var(--gc);border-color:var(--az);}
+.opt.correct{background:var(--ok2)!important;border-color:var(--ok)!important;color:var(--ok)!important;font-weight:600;}
+.opt.correct .opt-circle{background:var(--ok);border-color:var(--ok);}
+.opt.correct .opt-circle::after{content:'✔';font-size:11px;color:#fff;font-weight:700;width:auto;height:auto;background:none;border-radius:0;}
+.opt.incorrect{background:var(--er2)!important;border-color:var(--er)!important;color:var(--er)!important;}
+.opt.incorrect .opt-circle{background:var(--er);border-color:var(--er);}
+.opt.incorrect .opt-circle::after{content:'✘';font-size:11px;color:#fff;font-weight:700;width:auto;height:auto;background:none;border-radius:0;}
+.opt.locked{cursor:default;}
+.opt.locked:not(.correct):not(.incorrect){opacity:.55;}
+.fb{display:none;margin-top:14px;padding:12px 14px;border-radius:8px;font-family:'Trebuchet MS',Arial,sans-serif;font-size:13px;line-height:1.55;}
+.fb.ok{background:var(--ok2);border-left:4px solid var(--ok);color:var(--ok);}
+.fb.err{background:var(--er2);border-left:4px solid var(--er);color:var(--er);}
+.sub-area{padding:12px 16px 32px;text-align:center;}
+#warn{display:none;background:#FFF3DC;border-left:4px solid var(--do);border-radius:8px;padding:13px 16px;margin-bottom:14px;font-family:'Trebuchet MS',Arial,sans-serif;font-size:14px;color:#7B4800;font-weight:600;text-align:left;}
+/* Botón como <a> para máxima compatibilidad */
+#submit-btn{display:block;width:100%;background:var(--az);color:#fff;padding:18px 24px;font-family:'Trebuchet MS',Arial,sans-serif;font-size:17px;font-weight:700;border-radius:10px;cursor:pointer;text-align:center;text-decoration:none;min-height:52px;box-shadow:0 4px 12px rgba(27,58,107,.3);border:none;-webkit-appearance:none;line-height:1.2;}
+#submit-btn.disabled{background:#999;box-shadow:none;pointer-events:none;}
+#results{display:none;padding:0 0 60px;}
+.res-top{background:linear-gradient(135deg,#12274E 0%,var(--az) 60%,#2A5298 100%);color:#fff;text-align:center;padding:36px 24px 28px;}
+.res-score{font-size:clamp(60px,18vw,90px);font-weight:900;line-height:1;color:var(--do);}
+.res-total{font-size:22px;color:rgba(255,255,255,.6);}
+.res-pct{font-size:15px;color:rgba(255,255,255,.7);margin-top:6px;}
+.res-sub{font-size:17px;margin-top:8px;font-style:italic;color:#C8D8F0;}
+.res-body{padding:20px 16px;}
+.res-badge{text-align:center;padding:18px 16px;border-radius:10px;margin-bottom:20px;font-family:'Trebuchet MS',Arial,sans-serif;font-size:16px;font-weight:700;line-height:1.4;}
+.res-badge.pass{background:var(--ok2);color:var(--ok);border:2px solid var(--ok);}
+.res-badge.fail{background:var(--er2);color:var(--er);border:2px solid var(--er);}
+.breakdown{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:20px;}
+.bk{background:#fff;border-radius:8px;border:1px solid var(--bd);padding:14px 12px;text-align:center;}
+.bk-score{font-size:28px;font-weight:900;color:var(--az);line-height:1;}
+.bk-label{font-family:'Trebuchet MS',Arial,sans-serif;font-size:11px;color:#777;margin-top:5px;line-height:1.3;}
+.shot-hint{background:#fff;border:2.5px dashed var(--az);border-radius:10px;padding:20px 18px;text-align:center;margin-bottom:24px;}
+.shot-icon{font-size:38px;display:block;margin-bottom:10px;}
+.shot-title{font-family:'Trebuchet MS',Arial,sans-serif;font-size:16px;font-weight:700;color:var(--az);margin-bottom:8px;}
+.shot-steps{font-family:'Trebuchet MS',Arial,sans-serif;font-size:13px;color:#555;line-height:1.8;text-align:left;display:inline-block;}
+.shot-steps strong{color:var(--az);}
+.det-title{font-family:'Trebuchet MS',Arial,sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--az);margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid var(--lb);}
+.det-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0f0f0;align-items:flex-start;}
+.det-row:last-child{border-bottom:none;}
+.det-ic{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;}
+.det-ic.ok{background:var(--ok2);color:var(--ok);}
+.det-ic.err{background:var(--er2);color:var(--er);}
+.det-q{font-size:13px;font-weight:600;color:#222;margin-bottom:3px;line-height:1.4;}
+.det-ans{font-family:'Trebuchet MS',Arial,sans-serif;font-size:12px;line-height:1.5;color:#555;}
+.det-ans .ok{color:var(--ok);font-weight:600;}
+.det-ans .err{color:var(--er);font-weight:600;}
+.res-footer{text-align:center;margin-top:20px;font-family:'Trebuchet MS',Arial,sans-serif;font-size:11px;color:#999;line-height:1.7;}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-tag">UCCuyo · Poder Judicial de San Luis · 2026</div>
+  <h1>Autoevaluación Final<br>Derecho del Consumidor</h1>
+  <p class="hdr-sub">Dra. Villegas Scivetti · Dra. Alemán &nbsp;·&nbsp; 15 preguntas &nbsp;·&nbsp; Una sola oportunidad</p>
+</div>
+
+<div class="prog-wrap" id="prog-wrap">
+  <div class="prog-lbl"><span>Progreso</span><span id="prog-txt">0 / 15 respondidas</span></div>
+  <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+</div>
+
+<div class="intro" id="intro-box">
+  <strong>Instrucciones:</strong> Tocá una opción por pregunta. Una vez que enviás, las respuestas quedan <strong>bloqueadas definitivamente</strong>. Al terminar, tomá una captura de pantalla de tu resultado para enviársela a las docentes.
+</div>
+
+<div class="qwrap">
+
+<div class="qcard"><div class="qhead"><span class="qbadge">1</span><div><div class="qtit">El artículo 42 CN y los cuatro derechos</div><div class="qenc">Encuentro 1</div></div></div><div class="qbody"><div class="qtxt">El artículo 42 de la Constitución Nacional reconoce a los consumidores cuatro derechos fundamentales. ¿Cuál de las siguientes opciones los enumera correctamente?</div><div class="opts"><label class="opt" id="l0_0"><input type="radio" name="q0" value="0"><span class="opt-circle"></span><span>a) Información, salud y seguridad, trato equitativo y digno, libre elección.</span></label><label class="opt" id="l0_1"><input type="radio" name="q0" value="1"><span class="opt-circle"></span><span>b) Información, garantía, trato equitativo, libre contratación.</span></label><label class="opt" id="l0_2"><input type="radio" name="q0" value="2"><span class="opt-circle"></span><span>c) Seguridad, publicidad veraz, libre elección, gratuidad.</span></label><label class="opt" id="l0_3"><input type="radio" name="q0" value="3"><span class="opt-circle"></span><span>d) Salud, información, daño punitivo, libre elección.</span></label></div><div class="fb" id="fb0"></div></div></div>
+
+<div class="qcard"><div class="qhead"><span class="qbadge">2</span><div><div class="qtit">El orden público de la LDC</div><div class="qenc">Encuentro 1</div></div></div><div class="qbody"><div class="qtxt">¿Qué significa que la Ley de Defensa del Consumidor sea de "orden público" (art. 65 LDC)?</div><div class="opts"><label class="opt" id="l1_0"><input type="radio" name="q1" value="0"><span class="opt-circle"></span><span>a) Que solo puede ser invocada por el consumidor, no de oficio.</span></label><label class="opt" id="l1_1"><input type="radio" name="q1" value="1"><span class="opt-circle"></span><span>b) Que sus normas son irrenunciables, el juez debe aplicarlas de oficio y las cláusulas que la eluden son nulas.</span></label><label class="opt" id="l1_2"><input type="radio" name="q1" value="2"><span class="opt-circle"></span><span>c) Que prevalece únicamente sobre normas provinciales.</span></label><label class="opt" id="l1_3"><input type="radio" name="q1" value="3"><span class="opt-circle"></span><span>d) Que su aplicación queda reservada al fuero federal.</span></label></div><div class="fb" id="fb1"></div></div></div>
+
+<div class="qcard"><div class="qhead"><span class="qbadge">3</span><div><div class="qtit">El bystander o consumidor expuesto</div><div class="qenc">Encuentro 1</div></div></div><div class="qbody"><div class="qtxt">¿Qué es el "bystander" o consumidor expuesto en el Derecho del Consumidor?</div><div class="opts"><label class="opt" id="l2_0"><input type="radio" name="q2" value="0"><span class="opt-circle"></span><span>a) El consumidor que compra un bien pero no lo usa personalmente.</span></label><label class="opt" id="l2_1"><input type="radio" name="q2" value="1"><span class="opt-circle"></span><span>b) Quien adquiere un bien o servicio para revender a terceros.</span></label><label class="opt" id="l2_2"><input type="radio" name="q2" value="2"><span class="opt-circle"></span><span>c) La persona que, sin ser parte de la relación de consumo, queda expuesta a sus consecuencias y merece protección.</span></label><label class="opt" id="l2_3"><input type="radio" name="q2" value="3"><span class="opt-circle"></span><span>d) El proveedor que actúa ocasionalmente en el mercado.</span></label></div><div class="fb" id="fb2"></div></div></div>
+
+<div class="qcard"><div class="qhead"><span class="qbadge">4</span><div><div class="qtit">Carga dinámica de la prueba</div><div class="qenc">Encuentro 2</div></div></div><div class="qbody"><div class="qtxt">Un banco realiza un débito no autorizado. El banco alega que los registros son confidenciales. ¿Qué principio resulta aplicable?</div><div class="opts"><label class="opt" id="l3_0"><input type="radio" name="q3" value="0"><span class="opt-circle"></span><span>a) El principio de abstracción cambiaria.</span></label><label class="opt" id="l3_1"><input type="radio" name="q3" value="1"><span class="opt-circle"></span><span>b) La carga dinámica de la prueba: el banco, como experto y poseedor de los registros, tiene el deber de colaborar probatoriamente.</span></label><label class="opt" id="l3_2"><input type="radio" name="q3" value="2"><span class="opt-circle"></span><span>c) La presunción de buena fe del proveedor.</span></label><label class="opt" id="l3_3"><input type="radio" name="q3" value="3"><span class="opt-circle"></span><span>d) El principio de bilateralidad procesal.</span></label></div><div class="fb" id="fb3"></div></div></div>
+
+<div class="qcard"><div class="qhead"><span class="qbadge">5</span><div><div class="qtit">Consecuencias del incumplimiento del deber de información</div><div class="qenc">Encuentro 2</div></div></div><div class="qbody"><div class="qtxt">¿Cuál es la consecuencia directa del incumplimiento del deber de información del proveedor (art. 4 LDC)?</div><div class="opts"><label class="opt" id="l4_0"><input type="radio" name="q4" value="0"><span class="opt-circle"></span><span>a) Solo genera responsabilidad administrativa ante la autoridad de aplicación.</span></label><label class="opt" id="l4_1"><input type="radio" name="q4" value="1"><span class="opt-circle"></span><span>b) El consumidor puede rescindir el contrato únicamente si existe daño probado.</span></label><label class="opt" id="l4_2"><input type="radio" name="q4" value="2"><span class="opt-circle"></span><span>c) La información deficiente puede fundar la rescisión del contrato, el daño punitivo y la responsabilidad civil.</span></label><label class="opt" id="l4_3"><input type="radio" name="q4" value="3"><span class="opt-circle"></span><span>d) El proveedor tiene 30 días para subsanar antes de que surja responsabilidad.</span></label></div><div class="fb" id="fb4"></div></div></div>
+
+<div class="qcard"><div class="qhead"><span class="qbadge">6</span><div><div class="qtit">Phishing bancario — responsabilidad del banco</div><div class="qenc">Encuentro 2</div></div></div><div class="qbody"><div class="qtxt">En un caso de phishing bancario donde el consumidor fue víctima de una estafa digital, ¿cuál es el criterio de responsabilidad del banco?</div><div class="opts"><label class="opt" id="l5_0"><input type="radio" name="q5" value="0"><span class="opt-circle"></span><span>a) Responsabilidad subjetiva: el banco responde solo si se prueba su negligencia.</span></label><label class="opt" id="l5_1"><input type="radio" name="q5" value="1"><span class="opt-circle"></span><span>b) Responsabilidad objetiva: el banco responde por el servicio de seguridad que ofrece, salvo culpa exclusiva del consumidor debidamente probada.</span></label><label class="opt" id="l5_2"><input type="radio" name="q5" value="2"><span class="opt-circle"></span><span>c) El banco no responde si el consumidor entregó voluntariamente sus datos.</span></label><label class="opt" id="l5_3"><input type="radio" name="q5" value="3"><span class="opt-circle"></span><span>d) Responsabilidad compartida por partes iguales entre el banco y el consumidor.</span></label></div><div class="fb" id="fb5"></div></div></div>
+
+<div class="qcard"><div class="qhead"><span class="qbadge">7</span><div><div class="qtit">Naturaleza jurídica del daño punitivo</div><div class="qenc">Encuentro 3</div></div></div><div class="qbody"><div class="qtxt">¿Cuál es la naturaleza jurídica del daño punitivo del art. 52 bis LDC?</div><div class="opts"><label class="opt" id="l6_0"><input type="radio" name="q6" value="0"><span class="opt-circle"></span><span>a) Es una indemnización por daño moral agravado.</span></label><label class="opt" id="l6_1"><input type="radio" name="q6" value="1"><span class="opt-circle"></span><span>b) Es una multa civil de naturaleza sancionatoria y disuasoria, que no requiere daño patrimonial adicional.</span></label><label class="opt" id="l6_2"><input type="radio" name="q6" value="2"><span class="opt-circle"></span><span>c) Es una pena privativa de la libertad aplicable a los proveedores.</span></label><label class="opt" id="l6_3"><input type="radio" name="q6" value="3"><span class="opt-circle"></span><span>d) Es un resarcimiento tasado equivalente al triple del daño material.</span></label></div><div class="fb" id="fb6"></div></div></div>
+
+<div class="qcard"><div class="qhead"><span class="qbadge">8</span><div><div class="qtit">Elemento subjetivo del daño punitivo</div><div class="qenc">Encuentro 3</div></div></div><div class="qbody"><div class="qtxt">¿Qué elemento subjetivo se requiere para que proceda el daño punitivo (art. 52 bis LDC)?</div><div class="opts"><label class="opt" id="l7_0"><input type="radio" name="q7" value="0"><span class="opt-circle"></span><span>a) Basta con cualquier incumplimiento contractual, sin importar la intención.</span></label><label class="opt" id="l7_1"><input type="radio" name="q7" value="1"><span class="opt-circle"></span><span>b) Se exige dolo o culpa grave: una conducta gravemente reprochable que justifique la sanción.</span></label><label class="opt" id="l7_2"><input type="radio" name="q7" value="2"><span class="opt-circle"></span><span>c) Se requiere condena penal previa del proveedor.</span></label><label class="opt" id="l7_3"><input type="radio" name="q7" value="3"><span class="opt-circle"></span><span>d) Solo procede cuando hay publicidad engañosa comprobada.</span></label></div><div class="fb" id="fb7"></div></div></div>
+
+<div class="qcard"><div class="qhead"><span class="qbadge">9</span><div><div class="qtit">Cadena de responsabilidad — art. 40 LDC</div><div class="qenc">Encuentro 3</div></div></div><div class="qbody"><div class="qtxt">Según el art. 40 LDC, ¿quiénes integran la cadena de responsabilidad ante el daño causado por un producto?</div><div class="opts"><label class="opt" id="l8_0"><input type="radio" name="q8" value="0"><span class="opt-circle"></span><span>a) Solo el fabricante, ya que es quien produce el bien.</span></label><label class="opt" id="l8_1"><input type="radio" name="q8" value="1"><span class="opt-circle"></span><span>b) Solo el vendedor final, por ser quien tiene contacto directo con el consumidor.</span></label><label class="opt" id="l8_2"><input type="radio" name="q8" value="2"><span class="opt-circle"></span><span>c) El productor, fabricante, importador, distribuidor, proveedor y vendedor, todos solidariamente.</span></label><label class="opt" id="l8_3"><input type="radio" name="q8" value="3"><span class="opt-circle"></span><span>d) El Estado nacional, como autoridad de control del mercado.</span></label></div><div class="fb" id="fb8"></div></div></div>
+
+<div class="qcard"><div class="qhead"><span class="qbadge">10</span><div><div class="qtit">Competencia territorial — art. 36 LDC</div><div class="qenc">Encuentro 4</div></div></div><div class="qbody"><div class="qtxt">Un banco de CABA demanda a un consumidor de San Luis por deuda de tarjeta. El contrato fija jurisdicción en CABA. ¿Qué debe hacer el juzgado de San Luis?</div><div class="opts"><label class="opt" id="l9_0"><input type="radio" name="q9" value="0"><span class="opt-circle"></span><span>a) Declararse incompetente porque el contrato establece CABA.</span></label><label class="opt" id="l9_1"><input type="radio" name="q9" value="1"><span class="opt-circle"></span><span>b) Aceptar la causa, ya que el banco eligió esa jurisdicción.</span></label><label class="opt" id="l9_2"><input type="radio" name="q9" value="2"><span class="opt-circle"></span><span>c) Declarar nula la cláusula de prórroga y asumir competencia: el domicilio del consumidor es el fuero exclusivo (art. 36 LDC).</span></label><label class="opt" id="l9_3"><input type="radio" name="q9" value="3"><span class="opt-circle"></span><span>d) Remitir el expediente a la Corte Suprema.</span></label></div><div class="fb" id="fb9"></div></div></div>
+
+<div class="qcard"><div class="qhead"><span class="qbadge">11</span><div><div class="qtit">Beneficio de gratuidad — Plenario CNCom 2021</div><div class="qenc">Encuentro 4</div></div></div><div class="qbody"><div class="qtxt">Según el Plenario CNCom del 21/12/2021 (H. c/ CMR Falabella), ¿qué cubre el beneficio de justicia gratuita del art. 53 LDC?</div><div class="opts"><label class="opt" id="l10_0"><input type="radio" name="q10" value="0"><span class="opt-circle"></span><span>a) Solo la exención de la tasa de justicia al iniciar la demanda.</span></label><label class="opt" id="l10_1"><input type="radio" name="q10" value="1"><span class="opt-circle"></span><span>b) La tasa de justicia más las costas del proceso. Opera automáticamente sin trámite adicional.</span></label><label class="opt" id="l10_2"><input type="radio" name="q10" value="2"><span class="opt-circle"></span><span>c) Únicamente los honorarios del abogado del consumidor.</span></label><label class="opt" id="l10_3"><input type="radio" name="q10" value="3"><span class="opt-circle"></span><span>d) Solo aplica cuando el consumidor acredita insolvencia mediante incidente previo.</span></label></div><div class="fb" id="fb10"></div></div></div>
+
+<div class="qcard"><div class="qhead"><span class="qbadge">12</span><div><div class="qtit">El pagaré de consumo como fraude a la ley</div><div class="qenc">Encuentro 4</div></div></div><div class="qbody"><div class="qtxt">¿Qué es el "pagaré de consumo" y por qué es problemático? (Boquin-Rodríguez / Plenario Corrientes 2020)</div><div class="opts"><label class="opt" id="l11_0"><input type="radio" name="q11" value="0"><span class="opt-circle"></span><span>a) Es un pagaré con tasas superiores al 50% anual.</span></label><label class="opt" id="l11_1"><input type="radio" name="q11" value="1"><span class="opt-circle"></span><span>b) Es el pagaré firmado por un consumidor en una relación de crédito, cuya abstracción cambiaria se usa para eludir los controles del art. 36 LDC. Constituye fraude a la ley (art. 12 CCCN).</span></label><label class="opt" id="l11_2"><input type="radio" name="q11" value="2"><span class="opt-circle"></span><span>c) Es un pagaré emitido por el proveedor para garantizar la entrega del bien.</span></label><label class="opt" id="l11_3"><input type="radio" name="q11" value="3"><span class="opt-circle"></span><span>d) Es el cheque diferido utilizado en operaciones de consumo masivo.</span></label></div><div class="fb" id="fb11"></div></div></div>
+
+<div class="qcard"><div class="qhead"><span class="qbadge">13</span><div><div class="qtit">Plenario Corrientes 2020 — rol del juez</div><div class="qenc">Encuentro 4</div></div></div><div class="qbody"><div class="qtxt">Según el Plenario de Corrientes (2020), ¿qué debe hacer el juez si un juicio ejecutivo por pagaré presenta indicios de relación de consumo?</div><div class="opts"><label class="opt" id="l12_0"><input type="radio" name="q12" value="0"><span class="opt-circle"></span><span>a) Rechazar la ejecución directamente.</span></label><label class="opt" id="l12_1"><input type="radio" name="q12" value="1"><span class="opt-circle"></span><span>b) Esperar que el consumidor oponga la excepción.</span></label><label class="opt" id="l12_2"><input type="radio" name="q12" value="2"><span class="opt-circle"></span><span>c) Puede, de oficio, requerir la documentación del art. 36 LDC para integrar el título. Si no se aporta: inhabilidad del título como ejecutivo.</span></label><label class="opt" id="l12_3"><input type="radio" name="q12" value="3"><span class="opt-circle"></span><span>d) Derivar la causa al fuero del consumidor especializado.</span></label></div><div class="fb" id="fb12"></div></div></div>
+
+<div class="qcard"><div class="qhead"><span class="qbadge">14</span><div><div class="qtit">Secuestro prendario sin audiencia previa</div><div class="qenc">Encuentro 4</div></div></div><div class="qbody"><div class="qtxt">Un contrato prendario tiene cláusula de secuestro automático del auto sin intimación previa. El deudor es un consumidor. ¿Qué corresponde según Boquin-Rodríguez?</div><div class="opts"><label class="opt" id="l13_0"><input type="radio" name="q13" value="0"><span class="opt-circle"></span><span>a) La cláusula es válida porque fue firmada voluntariamente.</span></label><label class="opt" id="l13_1"><input type="radio" name="q13" value="1"><span class="opt-circle"></span><span>b) La cláusula es abusiva y nula (art. 37 LDC + art. 1119 CCCN). El juez la controla de oficio. El acreedor puede ejecutar pero con audiencia previa del consumidor.</span></label><label class="opt" id="l13_2"><input type="radio" name="q13" value="2"><span class="opt-circle"></span><span>c) El consumidor debe pagar primero y luego impugnar la cláusula.</span></label><label class="opt" id="l13_3"><input type="radio" name="q13" value="3"><span class="opt-circle"></span><span>d) La cláusula es válida si la deuda supera los tres salarios mínimos.</span></label></div><div class="fb" id="fb13"></div></div></div>
+
+<div class="qcard"><div class="qhead"><span class="qbadge">15</span><div><div class="qtit">Caso integrador — Rosa y el banco</div><div class="qenc">Integrador</div></div></div><div class="qbody"><div class="qtxt">Rosa (75 años, jubilada) fue convencida por un empleado del banco de contratar un plazo fijo con comisiones no informadas. Luego firmó un recibo que decía "nada más tengo que reclamar". ¿Cuál afirmación es CORRECTA?</div><div class="opts"><label class="opt" id="l14_0"><input type="radio" name="q14" value="0"><span class="opt-circle"></span><span>a) El recibo firmado es válido. Rosa renunció voluntariamente a sus derechos.</span></label><label class="opt" id="l14_1"><input type="radio" name="q14" value="1"><span class="opt-circle"></span><span>b) Rosa es consumidora hipervulnerable. El recibo es nulo (art. 65 LDC). El banco incumplió el art. 4 LDC. El juez aplica la LDC de oficio.</span></label><label class="opt" id="l14_2"><input type="radio" name="q14" value="2"><span class="opt-circle"></span><span>c) Rosa tiene acción civil pero no puede invocar la LDC porque firmó el recibo.</span></label><label class="opt" id="l14_3"><input type="radio" name="q14" value="3"><span class="opt-circle"></span><span>d) Solo responde el empleado del banco, no la institución.</span></label></div><div class="fb" id="fb14"></div></div></div>
+
+</div>
+
+<div class="sub-area" id="sub-area">
+  <div id="warn">⚠ Respondé todas las preguntas antes de enviar.</div>
+  <button type="button" id="submit-btn">✓ &nbsp;Enviar evaluación</button>
+</div>
+
+<div id="results"></div>
+
+<script>
+(function(){
+var C=[0,1,2,1,2,1,1,1,2,2,1,1,2,1,1];
+var EX=[
+"Art. 42 CN: salud/seguridad · información adecuada y veraz · libre elección · trato equitativo y digno.",
+"Art. 65 LDC: irrenunciabilidad + aplicación de oficio + nulidad de cláusulas elusivas.",
+"El bystander está protegido aunque no haya comprado nada. Base: art. 1 LDC 3° párr. + art. 42 CN.",
+"Art. 53 LDC: el proveedor experto con los registros tiene el deber de colaborar. La omisión obra en su contra.",
+"Art. 4 + 37 + 52 bis LDC: el incumplimiento del deber de información abre múltiples vías acumulables.",
+"Art. 40 LDC: responsabilidad objetiva. Solo se libera con prueba de culpa EXCLUSIVA del consumidor.",
+"Art. 52 bis LDC: multa civil sancionatoria y disuasoria. No es daño moral ni pena penal.",
+"Doctrina mayoritaria: dolo o culpa grave del proveedor. Debe haber conducta especialmente reprochable.",
+"Art. 40 LDC: responsabilidad objetiva y solidaria de TODA la cadena. La enumeración es enunciativa.",
+"Art. 36 LDC: domicilio del consumidor = fuero exclusivo e irrenunciable. La cláusula de prórroga es nula. Declarable de oficio.",
+"Plenario CNCom 21/12/2021: tesis amplia. Cubre tasa + costas. Opera de pleno derecho. Carga de solvencia: el PROVEEDOR.",
+"Boquin-Rodríguez: el pagaré de consumo usa la abstracción cambiaria para sortear las garantías del art. 36 LDC. Es fraude a la ley (art. 12 CCCN).",
+"Plenario Corrientes 2020: el juez actúa de oficio; requiere documentación del art. 36 LDC. Sin integración = inhabilidad del título.",
+"Boquin-Rodríguez Cap. 3: cláusula de secuestro sin audiencia = abusiva y nula. El acreedor puede ejecutar en proceso bilateral ante el juez del domicilio del consumidor.",
+"Síntesis del curso: hipervulnerable · recibo nulo por irrenunciabilidad (art. 65 LDC) · violación art. 4 LDC · aplicación de oficio · responsabilidad solidaria banco (art. 40 LDC)."
+];
+var OPTXT=[
+["a) Información, salud y seguridad, trato equitativo y digno, libre elección.","b) Información, garantía, trato equitativo, libre contratación.","c) Seguridad, publicidad veraz, libre elección, gratuidad.","d) Salud, información, daño punitivo, libre elección."],
+["a) Que solo puede ser invocada por el consumidor, no de oficio.","b) Que sus normas son irrenunciables, el juez debe aplicarlas de oficio y las cláusulas que la eluden son nulas.","c) Que prevalece únicamente sobre normas provinciales.","d) Que su aplicación queda reservada al fuero federal."],
+["a) El consumidor que compra un bien pero no lo usa personalmente.","b) Quien adquiere un bien o servicio para revender a terceros.","c) La persona que, sin ser parte de la relación de consumo, queda expuesta a sus consecuencias y merece protección.","d) El proveedor que actúa ocasionalmente en el mercado."],
+["a) El principio de abstracción cambiaria.","b) La carga dinámica de la prueba: el banco, como experto y poseedor de los registros, tiene el deber de colaborar probatoriamente.","c) La presunción de buena fe del proveedor.","d) El principio de bilateralidad procesal."],
+["a) Solo genera responsabilidad administrativa ante la autoridad de aplicación.","b) El consumidor puede rescindir el contrato únicamente si existe daño probado.","c) La información deficiente puede fundar la rescisión del contrato, el daño punitivo y la responsabilidad civil.","d) El proveedor tiene 30 días para subsanar antes de que surja responsabilidad."],
+["a) Responsabilidad subjetiva: el banco responde solo si se prueba su negligencia.","b) Responsabilidad objetiva: el banco responde por el servicio de seguridad que ofrece, salvo culpa exclusiva del consumidor debidamente probada.","c) El banco no responde si el consumidor entregó voluntariamente sus datos.","d) Responsabilidad compartida por partes iguales entre el banco y el consumidor."],
+["a) Es una indemnización por daño moral agravado.","b) Es una multa civil de naturaleza sancionatoria y disuasoria, que no requiere daño patrimonial adicional.","c) Es una pena privativa de la libertad aplicable a los proveedores.","d) Es un resarcimiento tasado equivalente al triple del daño material."],
+["a) Basta con cualquier incumplimiento contractual, sin importar la intención.","b) Se exige dolo o culpa grave: una conducta gravemente reprochable que justifique la sanción.","c) Se requiere condena penal previa del proveedor.","d) Solo procede cuando hay publicidad engañosa comprobada."],
+["a) Solo el fabricante, ya que es quien produce el bien.","b) Solo el vendedor final, por ser quien tiene contacto directo con el consumidor.","c) El productor, fabricante, importador, distribuidor, proveedor y vendedor, todos solidariamente.","d) El Estado nacional, como autoridad de control del mercado."],
+["a) Declararse incompetente porque el contrato establece CABA.","b) Aceptar la causa, ya que el banco eligió esa jurisdicción.","c) Declarar nula la cláusula de prórroga y asumir competencia: el domicilio del consumidor es el fuero exclusivo (art. 36 LDC).","d) Remitir el expediente a la Corte Suprema."],
+["a) Solo la exención de la tasa de justicia al iniciar la demanda.","b) La tasa de justicia más las costas del proceso. Opera automáticamente sin trámite adicional.","c) Únicamente los honorarios del abogado del consumidor.","d) Solo aplica cuando el consumidor acredita insolvencia mediante incidente previo."],
+["a) Es un pagaré con tasas superiores al 50% anual.","b) Es el pagaré firmado por un consumidor en una relación de crédito, cuya abstracción cambiaria se usa para eludir los controles del art. 36 LDC. Constituye fraude a la ley (art. 12 CCCN).","c) Es un pagaré emitido por el proveedor para garantizar la entrega del bien.","d) Es el cheque diferido utilizado en operaciones de consumo masivo."],
+["a) Rechazar la ejecución directamente.","b) Esperar que el consumidor oponga la excepción.","c) Puede, de oficio, requerir la documentación del art. 36 LDC para integrar el título. Si no se aporta: inhabilidad del título como ejecutivo.","d) Derivar la causa al fuero del consumidor especializado."],
+["a) La cláusula es válida porque fue firmada voluntariamente.","b) La cláusula es abusiva y nula (art. 37 LDC + art. 1119 CCCN). El juez la controla de oficio. El acreedor puede ejecutar pero con audiencia previa del consumidor.","c) El consumidor debe pagar primero y luego impugnar la cláusula.","d) La cláusula es válida si la deuda supera los tres salarios mínimos."],
+["a) El recibo firmado es válido. Rosa renunció voluntariamente a sus derechos.","b) Rosa es consumidora hipervulnerable. El recibo es nulo (art. 65 LDC). El banco incumplió el art. 4 LDC. El juez aplica la LDC de oficio.","c) Rosa tiene acción civil pero no puede invocar la LDC porque firmó el recibo.","d) Solo responde el empleado del banco, no la institución."]
+];
+var TITLES=["Art. 42 CN: cuatro derechos","Orden público LDC","El bystander","Carga dinámica de la prueba","Deber de información","Phishing bancario","Naturaleza del daño punitivo","Elemento subjetivo daño punitivo","Cadena art. 40","Competencia territorial","Beneficio de gratuidad","Pagaré de consumo","Plenario Corrientes 2020","Secuestro prendario","Caso Rosa"];
+var ENCMAP=["Encuentro 1","Encuentro 1","Encuentro 1","Encuentro 2","Encuentro 2","Encuentro 2","Encuentro 3","Encuentro 3","Encuentro 3","Encuentro 4","Encuentro 4","Encuentro 4","Encuentro 4","Encuentro 4","Integrador"];
+
+var submitted=false;
+var answers=[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1];
+
+// Bind option labels via event delegation — funciona en todos los entornos
+document.addEventListener('click', function(e){
+  if(submitted) return;
+  var lbl = e.target.closest('.opt');
+  if(!lbl) return;
+  var id = lbl.id; // "lNUM_OPTNUM"
+  if(!id || id.indexOf('l')<0) return;
+  var parts = id.slice(1).split('_');
+  var qi=parseInt(parts[0]), oi=parseInt(parts[1]);
+  if(isNaN(qi)||isNaN(oi)) return;
+  // Deselect siblings
+  for(var k=0;k<4;k++){
+    var s=document.getElementById('l'+qi+'_'+k);
+    if(s){ s.classList.remove('sel'); var inp=s.querySelector('input'); if(inp) inp.checked=false; }
+  }
+  lbl.classList.add('sel');
+  var inp2=lbl.querySelector('input'); if(inp2) inp2.checked=true;
+  answers[qi]=oi;
+  updateProg();
+});
+
+// Bind submit button via event delegation too
+document.addEventListener('click', function(e){
+  if(submitted) return;
+  var btn = e.target.closest('#submit-btn');
+  if(!btn) return;
+  doSubmit();
+});
+
+// Also bind touchend for older Android WebViews
+document.addEventListener('touchend', function(e){
+  if(submitted) return;
+  var btn = e.target.closest('#submit-btn');
+  if(!btn) return;
+  e.preventDefault();
+  doSubmit();
+}, {passive:false});
+
+function updateProg(){
+  var done=answers.filter(function(a){return a!==-1;}).length;
+  var pt=document.getElementById('prog-txt');
+  var pf=document.getElementById('prog-fill');
+  if(pt) pt.textContent=done+' / 15 respondidas';
+  if(pf) pf.style.width=(done/15*100)+'%';
+}
+
+function doSubmit(){
+  var missing=answers.filter(function(a){return a===-1;}).length;
+  var warn=document.getElementById('warn');
+  if(missing>0){
+    if(warn) warn.style.display='block';
+    // scroll to first unanswered
+    for(var i=0;i<15;i++){
+      if(answers[i]===-1){
+        var card=document.getElementById('qc'+i);
+        if(card) card.scrollIntoView({behavior:'smooth',block:'center'});
+        break;
+      }
+    }
+    return;
+  }
+  if(warn) warn.style.display='none';
+  submitted=true;
+  var btn=document.getElementById('submit-btn');
+  if(btn){ btn.disabled=true; btn.textContent='Evaluación enviada ✓'; btn.classList.add('disabled'); }
+
+  var score=0;
+  var details=[];
+  for(var i=0;i<15;i++){
+    var sel=answers[i];
+    var ok=(sel===C[i]);
+    if(ok) score++;
+    for(var k=0;k<4;k++){
+      var lbl=document.getElementById('l'+i+'_'+k);
+      if(!lbl) continue;
+      lbl.classList.add('locked');
+      lbl.classList.remove('sel');
+      var inp=lbl.querySelector('input'); if(inp) inp.disabled=true;
+      if(k===C[i]) lbl.classList.add('correct');
+      else if(k===sel&&!ok) lbl.classList.add('incorrect');
+    }
+    var fb=document.getElementById('fb'+i);
+    if(fb){
+      fb.style.display='block';
+      fb.className='fb '+(ok?'ok':'err');
+      fb.innerHTML=(ok?'✔ Correcto.':'✘ Incorrecto. Correcta: <strong>'+OPTXT[i][C[i]]+'</strong>')+'<br>'+EX[i];
+    }
+    details.push({i:i,sel:sel,ok:ok});
+  }
+  showResults(score,details);
+}
+
+function showResults(score,details){
+  var pct=Math.round(score/15*100);
+  var passed=score>=11;
+  var enc={"Encuentro 1":{t:3,ok:0},"Encuentro 2":{t:3,ok:0},"Encuentro 3":{t:3,ok:0},"Encuentro 4":{t:5,ok:0},"Integrador":{t:1,ok:0}};
+  details.forEach(function(d){ if(d.ok) enc[ENCMAP[d.i]].ok++; });
+  var bk=Object.keys(enc).map(function(e){ return '<div class="bk"><div class="bk-score">'+enc[e].ok+'<span style="font-size:16px;color:#aaa">/'+enc[e].t+'</span></div><div class="bk-label">'+e+'</div></div>'; }).join('');
+  var dr=details.map(function(d){
+    var ans=d.ok?'<span class="ok">Correcto ✔</span>':'<span class="err">Tu respuesta: '+OPTXT[d.i][d.sel]+'</span><br><span class="ok">Correcta: '+OPTXT[d.i][C[d.i]]+'</span>';
+    return '<div class="det-row"><div class="det-ic '+(d.ok?'ok':'err')+'">'+(d.ok?'✔':'✘')+'</div><div><div class="det-q">P'+(d.i+1)+'. '+TITLES[d.i]+'</div><div class="det-ans">'+ans+'</div></div></div>';
+  }).join('');
+  var now=new Date();
+  var ts=now.toLocaleDateString('es-AR')+' '+now.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
+  var html='<div class="res-top"><div class="res-score">'+score+'<span class="res-total">/15</span></div><div class="res-pct">'+pct+'% de respuestas correctas</div><div class="res-sub">'+(passed?'¡Felicitaciones!':'Repasá los temas con menor puntaje.')+'</div></div>'
+    +'<div class="res-body">'
+    +'<div class="res-badge '+(passed?'pass':'fail')+'">'+(passed?'🎓 APROBADO — Derecho del Consumidor en la Práctica Judicial':'📋 NO APROBADO — Mínimo requerido: 11/15')+'</div>'
+    +'<div class="breakdown">'+bk+'</div>'
+    +'<div class="shot-hint"><span class="shot-icon">📸</span><div class="shot-title">Tomá una captura de pantalla</div><div class="shot-steps"><strong>iPhone/iPad:</strong> Botón lateral + subir volumen<br><strong>Android:</strong> Botón encendido + bajar volumen<br><strong>Samsung:</strong> Deslizar palma por la pantalla<br><strong>Windows:</strong> Win + Shift + S<br><strong>Mac:</strong> Cmd + Shift + 4<br><br>Enviá la imagen a las docentes como comprobante.</div></div>'
+    +'<div class="det-title">Detalle por pregunta</div>'+dr
+    +'<div class="res-footer">Evaluación completada el '+ts+'<br>Derecho del Consumidor — UCCuyo · Poder Judicial de San Luis · 2026<br>Dra. María Victoria Villegas Scivetti · Dra. Daniela A. Alemán</div>'
+    +'</div>';
+  var el=document.getElementById('results');
+  if(el){ el.innerHTML=html; el.style.display='block'; }
+  var sa=document.getElementById('sub-area'); if(sa) sa.style.display='none';
+  var pw=document.getElementById('prog-wrap'); if(pw) pw.style.display='none';
+  var ib=document.getElementById('intro-box'); if(ib) ib.style.display='none';
+  setTimeout(function(){ if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },200);
+}
+})();
+</script>
+</body>
+</html>
